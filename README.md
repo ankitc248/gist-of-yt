@@ -2,7 +2,7 @@
 
 Gist of YT is a Chrome extension for YouTube watch pages. It reads the most-replayed heatmap YouTube already loaded for the video, finds the peaks, and plays each one as a short clip above the recommendations.
 
-The clip follows that peak: it starts where replay interest rises and continues until the drop returns to the valley. It uses the same aspect ratio as the video and stays within the width of the recommendations column.
+The clip follows that peak: it starts where replay interest rises and stops partway down the drop, so a long low tail is left out. It uses the same aspect ratio as the video and stays within the width of the recommendations column.
 
 ## Install
 

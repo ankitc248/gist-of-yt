@@ -108,14 +108,14 @@
     const raw = ordered.map(function (marker) {
       return marker.intensity;
     });
-    const floor = Math.max(0.18, max * 0.5);
-    const minProminence = Math.max(0.05, max * 0.1);
+    const floor = Math.max(0.32, max * 0.68);
+    const minProminence = Math.max(0.1, max * 0.22);
 
     let indexes = collectPeaks(scores, floor).filter(function (index) {
       return prominence(scores, index) >= minProminence;
     });
 
-    if (!indexes.length && max >= 0.15 && max - median(scores) >= 0.02) {
+    if (!indexes.length && max >= 0.4 && max - median(scores) >= 0.12) {
       let hottest = 0;
       for (let i = 1; i < scores.length; i += 1) {
         if (scores[i] > scores[hottest]) hottest = i;
@@ -182,9 +182,8 @@
     });
   }
 
-  // The clip starts where the peak rises and keeps going until that same peak
-  // has fallen back to its own valley. The other side's valley does not cut
-  // the descent short.
+  // The clip starts where the peak rises. The descent is kept through the steep
+  // drop and stops halfway back to the valley, so a long low tail is left out.
   function snapToCrest(scores, index) {
     let best = index;
     let guard = 0;
@@ -223,14 +222,14 @@
     }
 
     const left = walk(-1, 0.25);
-    const right = walk(1, 0.6);
+    const right = walk(1, 0.35);
     const leftFloor = left.dropped ? left.score + 0.02 : scores[index];
-    const rightFloor = right.dropped ? right.score + 0.02 : scores[index];
+    const drop = Math.max(0, scores[index] - (right.dropped ? right.score : scores[index]));
+    const rightFloor = (right.dropped ? right.score : scores[index]) + drop * 0.5;
     let from = index;
     let to = index;
     while (from > left.index && scores[from - 1] > leftFloor) from -= 1;
     while (to < right.index && scores[to + 1] > rightFloor) to += 1;
-    if (right.dropped && to < right.index) to += 1;
     return { from: from, to: to };
   }
 
@@ -364,8 +363,8 @@
       min: intensities.length ? Math.min.apply(null, intensities) : 0,
       max: max,
       median: mid,
-      floor: intensities.length ? Math.max(0.18, max * 0.5) : null,
-      minProminence: intensities.length ? Math.max(0.05, max * 0.1) : null,
+      floor: intensities.length ? Math.max(0.32, max * 0.68) : null,
+      minProminence: intensities.length ? Math.max(0.1, max * 0.22) : null,
       paddingSeconds: 0,
       maxStories: MAX_STORIES,
     };

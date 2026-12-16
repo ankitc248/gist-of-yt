@@ -1239,7 +1239,7 @@
         minProminence: report.minProminence,
         paddingSeconds: report.paddingSeconds,
         maxStories: report.maxStories,
-        rule: "A moment must reach floor and stand minProminence above the curve around it. The clip starts where the peak rises and continues until that drop returns to its own valley. floor is half the hottest sample, and at least 0.18.",
+        rule: "A moment must reach floor and stand minProminence above the curve around it. The clip starts where the peak rises and stops halfway down the drop, leaving out the long low tail. floor is 68% of the hottest sample, and at least 0.32.",
       },
       stories: report.stories,
       note:
