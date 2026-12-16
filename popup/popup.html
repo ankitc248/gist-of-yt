@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gist of YT</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <h1>Gist of YT</h1>
+      <p>Most replayed moments, above recommendations.</p>
+    </header>
+    <div class="row">
+      <div class="copy">
+        <div class="label" id="autoplay-label">Autoplay</div>
+        <p id="autoplay-help">Plays the first highlight when the gist opens.</p>
+      </div>
+      <button
+        type="button"
+        class="switch"
+        id="autoplay"
+        role="switch"
+        aria-checked="false"
+        aria-labelledby="autoplay-label"
+        aria-describedby="autoplay-help"
+      >
+        <span class="thumb"></span>
+      </button>
+    </div>
+    <div class="row">
+      <div class="copy">
+        <div class="label" id="sound-label">Start unmuted</div>
+        <p id="sound-help">Hear the highlight right away. The main video pauses while sound is on.</p>
+      </div>
+      <button
+        type="button"
+        class="switch"
+        id="start-unmuted"
+        role="switch"
+        aria-checked="false"
+        aria-labelledby="sound-label"
+        aria-describedby="sound-help"
+      >
+        <span class="thumb"></span>
+      </button>
+    </div>
+    <div class="row">
+      <div class="copy">
+        <div class="label" id="time-label">Timestamps</div>
+        <p id="time-help">Show the highlight time on the player.</p>
+      </div>
+      <button
+        type="button"
+        class="switch"
+        id="timestamps"
+        role="switch"
+        aria-checked="false"
+        aria-labelledby="time-label"
+        aria-describedby="time-help"
+      >
+        <span class="thumb"></span>
+      </button>
+    </div>
+    <div class="row">
+      <div class="copy">
+        <div class="label" id="follow-label">Follow highlights</div>
+        <p id="follow-help">Moves the main video to the start of each highlight.</p>
+      </div>
+      <button
+        type="button"
+        class="switch"
+        id="follow-main"
+        role="switch"
+        aria-checked="false"
+        aria-labelledby="follow-label"
+        aria-describedby="follow-help"
+      >
+        <span class="thumb"></span>
+      </button>
+    </div>
+    <p class="hint">Click the middle of a moment to play or pause. Click either edge to move between moments.</p>
+    <script src="popup.js"></script>
+  </body>
+</html>
